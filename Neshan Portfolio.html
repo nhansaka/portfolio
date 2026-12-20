@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neshan Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            stonebg: '#faf9f6',
+            charcoal: '#141416',
+            ink: '#18181b',
+            ember: '#c25934',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .editorial-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(25, 24, 23, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25, 24, 23, 0.05) 1px, transparent 1px);
+    }
+    .dark .editorial-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    }
+    .lightbox-img {
+      transition: transform 0.25s ease, max-width 0.25s ease, max-height 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-stonebg text-ink dark:bg-charcoal dark:text-stone-100 font-sans antialiased selection:bg-ember/20 selection:text-ember overflow-x-hidden">
+
+  <!-- Sticky Minimal Editorial Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-stonebg/85 dark:bg-charcoal/85 border-b border-stone-900/10 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-baseline gap-2.5 group">
+        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink dark:text-white group-hover:text-ember transition-colors">
+          Neshan Hansaka
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] font-medium text-stone-600 dark:text-stone-300">
+        <a href="#work" class="hover:text-ember transition-colors">Work</a>
+        <a href="#experience" class="hover:text-ember transition-colors">Experience</a>
+        <a href="#education" class="hover:text-ember transition-colors">Education</a>
+        <a href="#contact" class="hover:text-ember transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle Light or Dark Theme"
+          class="p-2 rounded-full border border-stone-900/15 dark:border-white/15 hover:border-ember transition-colors"
+        >
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-full border border-stone-900/15 dark:border-white/15"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-900/10 dark:border-white/10 bg-stonebg dark:bg-charcoal px-4 py-3 space-y-1 text-sm">
+      <a href="#work" class="block py-2 px-2 rounded-lg hover:bg-stone-900/5 dark:hover:bg-white/5">Work</a>
+      <a href="#experience" class="block py-2 px-2 rounded-lg hover:bg-stone-900/5 dark:hover:bg-white/5">Experience</a>
+      <a href="#education" class="block py-2 px-2 rounded-lg hover:bg-stone-900/5 dark:hover:bg-white/5">Education</a>
+      <a href="#contact" class="block py-2 px-2 rounded-lg hover:bg-stone-900/5 dark:hover:bg-white/5">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Featured Hero Showcase -->
+    <section class="editorial-grid border-b border-stone-900/10 dark:border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">
+              <span class="inline-block w-2 h-2 rounded-full bg-ember"></span>
+              <span>Graphic Designer &amp; Visual Content Creator</span>
+              <span>•</span>
+              <span>BIIT Undergraduate, UWU</span>
+              <span>•</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-ember/10 text-ember font-semibold">Digifix • CV Verified</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-normal tracking-tight leading-[1.04] text-ink dark:text-white">
+              Neshan Hansaka Rajapaksha
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl leading-relaxed">
+              Creative and detail-oriented Industrial Information Technology undergraduate at <strong>Uva Wellassa University, Sri Lanka</strong>, creating event promotions, posters, and brand-consistent visuals for university communities, workshops, and clients under <strong>Digifix</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#work" class="px-6 py-3 rounded-full bg-ink dark:bg-white text-stone-50 dark:text-charcoal text-sm font-medium hover:bg-ember dark:hover:bg-ember dark:hover:text-white transition-colors">
+                Explore Work (20)
+              </a>
+              <a href="https://www.linkedin.com/in/hansaka-rajapaksha-b1802534b/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-stone-900/20 dark:border-white/20 text-sm font-medium hover:border-ember hover:text-ember transition-colors">
+                LinkedIn ↗
+              </a>
+              <button type="button" data-copy="neshanh00@gmail.com" class="copy-btn px-4 py-3 rounded-full bg-white dark:bg-stone-900 border border-stone-900/15 dark:border-white/15 text-xs font-medium hover:border-ember transition-colors">
+                Copy neshanh00@gmail.com
+              </button>
+              <button type="button" data-copy="+94 78 936 1076" class="copy-btn px-4 py-3 rounded-full bg-white dark:bg-stone-900 border border-stone-900/15 dark:border-white/15 text-xs font-medium hover:border-ember transition-colors">
+                Copy +94 78 936 1076
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <button
+              id="heroSpotlightBtn"
+              type="button"
+              class="group w-full text-left rounded-2xl overflow-hidden border border-stone-900/15 dark:border-white/15 bg-white dark:bg-stone-900/70 shadow-sm hover:shadow-xl transition-all"
+            >
+              <div class="relative aspect-[4/3] bg-stone-200 dark:bg-stone-800 overflow-hidden">
+                <img
+                  id="heroSpotlightImg"
+                  src="https://drive.google.com/thumbnail?id=1fRLB4OpscYyrOVwpNoACI-hy--NEWSQU&sz=w1200"
+                  alt="Neshan Hansaka Rajapaksha portrait"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  loading="eager"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[10px] uppercase tracking-[0.16em]">
+                  profile
+                </span>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] uppercase tracking-[0.14em] text-ember font-semibold">Graphic Designer</div>
+                  <div class="font-serif text-base font-medium truncate">Neshan Hansaka Rajapaksha</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities & Tools Strip -->
+    <section id="capabilities" class="border-b border-stone-900/10 dark:border-white/10 bg-white/50 dark:bg-white/[0.02]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400">
+          <span class="text-ink dark:text-white font-semibold">Tools:</span>
+          <span>Adobe Photoshop</span>
+          <span>Adobe Illustrator</span>
+          <span>Figma</span>
+          <span>Canva</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-stone-600 dark:text-stone-300">
+          <span>Event &amp; Workshop Series</span>
+          <span>•</span>
+          <span>Research Posters</span>
+          <span>•</span>
+          <span>A/L Tuition Campaigns</span>
+          <span>•</span>
+          <span>Print &amp; Social Ads</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Archive Section -->
+    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-ember font-semibold">Selected Archive</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-tight mt-1">Graphic Design Works</h2>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-2 max-w-xl">
+            Live Google Drive previews with automatic fallback to Drive links if a file requires sign-in.
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search titles, speakers, institutes..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-stone-900 border border-stone-900/15 dark:border-white/15 text-sm focus:outline-none focus:border-ember"
+          />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-10">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-ink dark:bg-white text-white dark:text-charcoal">
+          All (20)
+        </button>
+        <button data-filter="tech" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium border border-stone-900/15 dark:border-white/15 hover:border-ember transition-colors">
+          Tech &amp; Clubs (11)
+        </button>
+        <button data-filter="research" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium border border-stone-900/15 dark:border-white/15 hover:border-ember transition-colors">
+          Research (1)
+        </button>
+        <button data-filter="tuition" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium border border-stone-900/15 dark:border-white/15 hover:border-ember transition-colors">
+          Tuition Marketing (4)
+        </button>
+        <button data-filter="campaigns" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium border border-stone-900/15 dark:border-white/15 hover:border-ember transition-colors">
+          Campaigns &amp; Print (4)
+        </button>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <div id="emptyState" class="hidden text-center py-16 rounded-2xl border border-dashed border-stone-900/20 dark:border-white/20 mt-6">
+        <p class="font-serif text-xl">No matching pieces in this view.</p>
+        <button id="resetSearchBtn" type="button" class="mt-4 px-5 py-2 rounded-full bg-ember text-white text-xs uppercase tracking-[0.14em] font-medium">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Experience & Community Roles Timeline -->
+    <section id="experience" class="border-t border-stone-900/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.02]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-ember font-semibold">Experience</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal">Design, community &amp; IT roles.</h2>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+            Combines visual communication in student tech communities with practical IT operations and web literacy (HTML, CSS, JavaScript, PHP, SQL, React, MySQL).
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-ember font-semibold">Design Team Member</div>
+              <div class="font-serif text-lg mt-1">FOSS Community UWU</div>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Visual assets and promotional materials for open-source initiatives and workshops.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-ember font-semibold">Designer</div>
+              <div class="font-serif text-lg mt-1">IEEE Computer Society – UWU</div>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Design activities and visual communication for student technical initiatives.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-ember font-semibold">Designer</div>
+              <div class="font-serif text-lg mt-1">IMPETUS International Conference</div>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Conference visual design and promotional communication support.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-ember font-semibold">Media &amp; Promotion Team</div>
+              <div class="font-serif text-lg mt-1">Tech Career Fusion 2026, UWU</div>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Event promotion and consistent media content across channels.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-ember font-semibold">Editor</div>
+              <div class="font-serif text-lg mt-1">Rotaract Club of UWU</div>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Editorial communication and content preparation for community initiatives.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-ember font-semibold">Public Visibility Team</div>
+              <div class="font-serif text-lg mt-1">AWS Student Builder Group, UWU</div>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Visibility and promotion for student workshops and learning sessions.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-serif text-lg">Information Technology Assistant — Alpha Investigation and Recoveries</div>
+              <span class="text-xs uppercase tracking-[0.14em] text-stone-500">Kiribathgoda • Mar 2023 – Aug 2024</span>
+            </div>
+            <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">Full-time operational IT support, computer maintenance, and technical assistance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="education" class="border-t border-stone-900/10 dark:border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs uppercase tracking-[0.2em] text-ember font-semibold">Education</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal">Academic foundation &amp; credentials.</h2>
+          <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10 space-y-2">
+            <div class="font-serif text-lg">B.Sc. in Industrial Information Technology (BIIT)</div>
+            <div class="text-xs text-stone-600 dark:text-stone-400">Uva Wellassa University of Sri Lanka • Undergraduate</div>
+            <div class="text-xs text-stone-600 dark:text-stone-400 pt-1">
+              <strong>A/L (2022/2023):</strong> ICT (B), Science for Technology (B), Engineering Technology (S)
+            </div>
+            <div class="text-xs text-stone-600 dark:text-stone-400">
+              <strong>O/L (2019):</strong> Sinhala (A), Mathematics (B), English (C), Science (C)
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <p class="text-xs uppercase tracking-[0.2em] text-stone-500 font-semibold">Certifications &amp; Languages</p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <li class="p-4 rounded-xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">Adobe Photoshop Advanced Course — Master.lk (2023)</li>
+            <li class="p-4 rounded-xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">Certificate in English Language — British Way (2024)</li>
+            <li class="p-4 rounded-xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">University English Course — Advanced Learning Inst. (2024)</li>
+            <li class="p-4 rounded-xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">AI Foundations — OpenAI Academy</li>
+            <li class="p-4 rounded-xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">GitHub Foundations (Part 1 of 2) — Microsoft Learn</li>
+            <li class="p-4 rounded-xl bg-white dark:bg-stone-900/70 border border-stone-900/10 dark:border-white/10">Languages: Sinhala &amp; English</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="border-t border-stone-900/10 dark:border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-ember font-semibold">Contact</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal">Let’s build your next visual campaign.</h2>
+          <p class="text-sm text-stone-600 dark:text-stone-400">
+            Based in <strong>Sri Lanka</strong>. Available for entry-level graphic design roles, freelance commissions, university series, and tuition branding.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center justify-between gap-3 p-4 rounded-xl border border-stone-900/15 dark:border-white/15 bg-white dark:bg-stone-900/60">
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-stone-400">Email</div>
+                <div class="text-sm font-medium truncate">neshanh00@gmail.com</div>
+              </div>
+              <button type="button" data-copy="neshanh00@gmail.com" class="copy-btn px-3 py-1.5 rounded-full border border-stone-900/15 dark:border-white/15 text-xs hover:border-ember hover:text-ember transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-4 rounded-xl border border-stone-900/15 dark:border-white/15 bg-white dark:bg-stone-900/60">
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-stone-400">Phone</div>
+                <div class="text-sm font-medium">+94 78 936 1076</div>
+              </div>
+              <button type="button" data-copy="+94 78 936 1076" class="copy-btn px-3 py-1.5 rounded-full border border-stone-900/15 dark:border-white/15 text-xs hover:border-ember hover:text-ember transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="briefForm" class="lg:col-span-7 rounded-2xl border border-stone-900/15 dark:border-white/15 bg-white dark:bg-stone-900/60 p-6 sm:p-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientName" class="block text-xs uppercase tracking-[0.14em] text-stone-500 mb-1.5">Name</label>
+              <input id="clientName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-stonebg dark:bg-charcoal border border-stone-900/15 dark:border-white/15 text-sm focus:outline-none focus:border-ember" />
+            </div>
+            <div>
+              <label for="clientContact" class="block text-xs uppercase tracking-[0.14em] text-stone-500 mb-1.5">Email or Phone</label>
+              <input id="clientContact" type="text" required placeholder="name@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-stonebg dark:bg-charcoal border border-stone-900/15 dark:border-white/15 text-sm focus:outline-none focus:border-ember" />
+            </div>
+          </div>
+          <div>
+            <label for="briefText" class="block text-xs uppercase tracking-[0.14em] text-stone-500 mb-1.5">Project Brief</label>
+            <textarea id="briefText" rows="4" required placeholder="Deliverables, dimensions, language, and target date..." class="w-full px-4 py-2.5 rounded-xl bg-stonebg dark:bg-charcoal border border-stone-900/15 dark:border-white/15 text-sm focus:outline-none focus:border-ember"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-full bg-ink dark:bg-white text-white dark:text-charcoal text-sm font-medium hover:bg-ember dark:hover:bg-ember dark:hover:text-white transition-colors">
+            Prepare Inquiry
+          </button>
+          <div id="briefNotice" class="hidden text-sm text-emerald-700 dark:text-emerald-400 font-medium pt-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-900/10 dark:border-white/10 py-8 text-xs text-stone-500 dark:text-stone-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© <span id="year"></span> Neshan Hansaka Rajapaksha (Digifix) • Sri Lanka</div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.linkedin.com/in/hansaka-rajapaksha-b1802534b/" target="_blank" rel="noopener noreferrer" class="hover:text-ember">LinkedIn</a>
+        <span>neshanh00@gmail.com • +94 78 936 1076</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex-col bg-charcoal/95 text-stone-100 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-b border-white/10">
+      <div class="min-w-0">
+        <div id="lbCounter" class="text-[11px] uppercase tracking-[0.18em] text-stone-400"></div>
+        <h3 id="lbTitle" class="font-serif text-lg sm:text-xl font-normal truncate"></h3>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lbZoomToggle" type="button" class="px-3 py-1.5 rounded-full border border-white/20 text-xs hover:border-ember transition-colors">
+          Zoom: Fit
+        </button>
+        <a id="lbDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-ember text-white text-xs font-medium hover:opacity-90 transition-opacity">
+          Open in Drive ↗
+        </a>
+        <button id="lbClose" type="button" aria-label="Close Lightbox" class="p-2 rounded-full border border-white/20 hover:bg-white/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="lbStage" class="relative flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8">
+      <button id="lbPrev" type="button" aria-label="Previous Project" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-charcoal/80 border border-white/20 flex items-center justify-center hover:border-ember transition-colors">
+        ←
+      </button>
+
+      <div class="max-w-5xl w-full flex flex-col items-center gap-4">
+        <div id="lbImageContainer" class="relative flex items-center justify-center w-full">
+          <img id="lbImg" src="" alt="" class="lightbox-img max-h-[68vh] max-w-full rounded-lg shadow-2xl object-contain bg-stone-900" referrerpolicy="no-referrer" />
+          <div id="lbFallback" class="hidden w-full max-w-xl rounded-2xl border border-white/15 bg-gradient-to-br from-stone-900 via-stone-800 to-neutral-950 p-8 text-center space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-ember/20 text-ember text-[11px] uppercase tracking-[0.18em]">
+              Drive Preview Restricted
+            </span>
+            <h4 id="lbFallbackTitle" class="font-serif text-2xl sm:text-3xl text-white"></h4>
+            <p id="lbFallbackDesc" class="text-sm text-stone-300"></p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <a id="lbFallbackDrive" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-charcoal text-xs font-semibold">
+                Open Original in Drive ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p id="lbDesc" class="text-xs sm:text-sm text-stone-300 text-center max-w-2xl"></p>
+      </div>
+
+      <button id="lbNext" type="button" aria-label="Next Project" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-charcoal/80 border border-white/20 flex items-center justify-center hover:border-ember transition-colors">
+        →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      { id: 'innovatex-powerapps', title: 'InnovateX: AI Meets Low-Code (Power Apps)', category: 'tech', driveId: '1d3RiYKuDjFN0tx8bsRZz_Rr71Aj5c0XD', desc: 'Event announcement poster featuring speaker Diluksha Perera (MS Club, UWU).' },
+      { id: 'innovatex-vision', title: 'InnovateX: Introduction to AI with Azure Custom Vision', category: 'tech', driveId: '1ijn5A1LBZd-8XKNV1S7aN5yr2auqknCP', desc: 'YouTube livecast promotional flyer featuring speaker Nandun Diaz.' },
+      { id: 'innovatex-bigdata-intro', title: 'InnovateX: Big Data in the Age of AI (Intro)', category: 'tech', driveId: '1MNNTafgfHoZLf1jP-Bb5HaoJowDfYIfE', desc: 'Live telecast announcement featuring speaker Anjana Dodampe.' },
+      { id: 'innovatex-bigdata-outro', title: 'InnovateX: Big Data in the Age of AI (YouTube Release)', category: 'tech', driveId: '1bWdMgNskHixTW4vSzYPh2ORHHYbYbK_V', desc: 'Post-session thumbnail/poster for the YouTube release.' },
+      { id: 'innovatex-azure-storage', title: 'InnovateX: Explore Azure Storage & Database Services', category: 'tech', driveId: '1vKDpivKeZ0oIAcYweCZ66Hg_GjQuz5Z3', desc: 'Session release poster featuring speaker Hansamali Gamage.' },
+      { id: 'innovatex-llms', title: 'InnovateX: How LLMs Learn to Reason?', category: 'tech', driveId: '1m8zJcG8UAWY1yKN5g6e1yNDehhHVLD5V', desc: 'Session release poster featuring speaker Nirodya Pussadeniya.' },
+      { id: 'ramsar-2', title: 'RAMSAR 2.0 — Guest Speaker Poster', category: 'tech', driveId: '1yOehAs07uavFErx0CUWMxQCyrBAP1_sy', desc: 'Rotaract Club of UWU – Badulla Environmental Service Avenue initiative.' },
+      { id: 'byte-thanks', title: 'BYTE — Thank You Poster', category: 'tech', driveId: '17tHHZ0bFuq4VfoCtUV40IEGNEpuE8f5q', desc: 'Professional Development Avenue session appreciation flyer for W.A. Kalana Heshan.' },
+      { id: 'etiquette-countdown', title: 'Practice to Perfect — Countdown Flyer', category: 'tech', driveId: '1iYdS8LN3DGwyfN-PibloTGvT7V5hP9Bf', desc: 'Countdown poster for the Etiquette Essentials workshop.' },
+      { id: 'foss-workshop', title: 'FOSS Workshop - 01 — Event Day Poster', category: 'tech', driveId: '1zVaqK0V860bDaToOmhD7WygrB-sE830y', desc: 'Launch flyer for FOSS Community UWU.' },
+      { id: 'aws-id', title: 'AWS Student Builder Group — ID Card Design', category: 'tech', driveId: '1ws63_L_0niFWQqi3HdwLsDpPxQzkg9Ep', desc: 'Official club member/lead identification badge layout.' },
+      { id: 'ml-plantations', title: 'ML Framework for Tea, Rubber & Coconut Plantations', category: 'research', driveId: '1O2eZawYlaJapTVwAiwqiM-wFSrgmtrrT', desc: 'Academic research banner for UWU Computer Science & Applied Earth Sciences.' },
+      { id: 'al-ict-2028', title: 'G.C.E. A/L ICT 2028 — Oshan Gamage', category: 'tuition', driveId: '1xA6TvHRIrwIEoDpQ-llRc0Albdprto9X', desc: 'Sinhala-language island-wide online and physical class launch flyer.' },
+      { id: 'al-commerce-ict', title: 'G.C.E. A/L Commerce & ICT — Group Class Launch', category: 'tuition', driveId: '1MaGpiV46zx9bqo9FNd-azHtLEC7mep3q', desc: 'Seminar announcement flyer for Siddhartha Institute, Sooriyawewa.' },
+      { id: 'al-bs-2028', title: 'G.C.E. A/L Business Studies 2028 — Denuwan Liyanage', category: 'tuition', driveId: '1uQc-1edCsJOtKlJpFB4BortSO6arDbZy', desc: 'New class launch flyer for Siyathra Education Institute, Galewela.' },
+      { id: 'study4biz-gryffindor', title: 'Study4Biz Creative Poster — "Gryffindor" Edition', category: 'tuition', driveId: '19SyZycFeREZ_5kWJDZSh2rlA7xwGnBT9', desc: 'Storytelling-themed Business Studies promotional graphic.' },
+      { id: 'digifix-campaign', title: 'Digifix — Political & Social Media Campaign Ad', category: 'campaigns', driveId: '1HLADK0M4icmfZl-e7kvJuis7o_88tMeB', desc: 'Bilingual service promotion flyer for social media campaigns.' },
+      { id: 'dansal-banner', title: 'Dansal Event Banner (4x2)', category: 'campaigns', driveId: '1kqbV97DwxG031QK10jvE39cyLYLfiL4i', desc: 'Large-format print banner design.' },
+      { id: 'nertha-art', title: 'Nertha Artwork', category: 'campaigns', driveId: '1__dL2uJQo-v4na3rNr6wDCe6lEX2x7IM', desc: 'Digital illustration and campaign asset.' },
+      { id: 'whatsapp-graphic', title: 'WhatsApp Campaign Graphic', category: 'campaigns', driveId: '1hecFmA_Y8bzNmk06cg2Bq7Gi2urciINw', desc: 'Social messaging promotional graphic.' },
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let currentLightboxIndex = 0;
+    let isZoomed = false;
+
+    const getDriveThumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+    const getDriveView = (id) => `https://drive.google.com/file/d/${id}/view?usp=drivesdk`;
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = original; }, 1400);
+        } catch {}
+      });
+    });
+
+    // Hero spotlight opens first project
+    document.getElementById('heroSpotlightBtn').addEventListener('click', () => openLightbox(0));
+
+    // Render gallery
+    const galleryGrid = document.getElementById('galleryGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    function getFilteredProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROJECTS.filter((p) => {
+        const matchesCat = activeFilter === 'all' || p.category === activeFilter;
+        const matchesQuery = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+    }
+
+    function renderGallery() {
+      const items = getFilteredProjects();
+      galleryGrid.innerHTML = '';
+      emptyState.classList.toggle('hidden', items.length > 0);
+
+      items.forEach((project) => {
+        const globalIndex = PROJECTS.findIndex((p) => p.id === project.id);
+        const card = document.createElement('article');
+        card.className = 'group rounded-2xl overflow-hidden border border-stone-900/10 dark:border-white/10 bg-white dark:bg-stone-900/70 flex flex-col hover:border-ember/60 transition-colors';
+
+        card.innerHTML = `
+          <button type="button" data-index="${globalIndex}" class="open-lb relative aspect-[4/3] w-full bg-stone-200 dark:bg-stone-800 overflow-hidden text-left">
+            <img
+              src="${getDriveThumb(project.driveId)}"
+              alt="${project.title}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              onerror="this.parentElement.classList.add('bg-stone-900'); this.style.display='none';"
+            />
+          </button>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-ember font-semibold">${project.category}</div>
+              <h3 class="font-serif text-lg mt-1 leading-snug">${project.title}</h3>
+              <p class="text-xs text-stone-600 dark:text-stone-400 mt-1.5">${project.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-900/10 dark:border-white/10 text-xs">
+              <button type="button" data-index="${globalIndex}" class="open-lb font-medium hover:text-ember">Preview →</button>
+              <a href="${getDriveView(project.driveId)}" target="_blank" rel="noopener noreferrer" class="text-stone-500 hover:text-ember">Drive ↗</a>
+            </div>
+          </div>
+        `;
+        galleryGrid.appendChild(card);
+      });
+
+      galleryGrid.querySelectorAll('.open-lb').forEach((el) => {
+        el.addEventListener('click', () => openLightbox(Number(el.dataset.index)));
+      });
+    }
+
+    // Filters & search
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium border border-stone-900/15 dark:border-white/15 hover:border-ember transition-colors';
+        });
+        btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-ink dark:bg-white text-white dark:text-charcoal';
+        renderGallery();
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderGallery();
+    });
+
+    document.getElementById('resetSearchBtn').addEventListener('click', () => {
+      activeFilter = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      document.querySelector('.filter-btn[data-filter="all"]').click();
+    });
+
+    // Lightbox
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lbImg = document.getElementById('lbImg');
+    const lbFallback = document.getElementById('lbFallback');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbDriveLink = document.getElementById('lbDriveLink');
+    const lbZoomToggle = document.getElementById('lbZoomToggle');
+
+    function openLightbox(index) {
+      currentLightboxIndex = (index + PROJECTS.length) % PROJECTS.length;
+      const p = PROJECTS[currentLightboxIndex];
+      isZoomed = false;
+      lbImg.style.transform = 'scale(1)';
+      lbZoomToggle.textContent = 'Zoom: Fit';
+
+      lbCounter.textContent = `${currentLightboxIndex + 1} / ${PROJECTS.length}`;
+      lbTitle.textContent = p.title;
+      lbDesc.textContent = p.desc;
+      lbDriveLink.href = getDriveView(p.driveId);
+
+      document.getElementById('lbFallbackTitle').textContent = p.title;
+      document.getElementById('lbFallbackDesc').textContent = p.desc;
+      document.getElementById('lbFallbackDrive').href = getDriveView(p.driveId);
+
+      lbFallback.classList.add('hidden');
+      lbImg.classList.remove('hidden');
+      lbImg.src = getDriveThumb(p.driveId);
+      lbImg.alt = p.title;
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    lbImg.addEventListener('error', () => {
+      lbImg.classList.add('hidden');
+      lbFallback.classList.remove('hidden');
+    });
+
+    lbZoomToggle.addEventListener('click', () => {
+      isZoomed = !isZoomed;
+      lbImg.style.transform = isZoomed ? 'scale(1.6)' : 'scale(1)';
+      lbZoomToggle.textContent = isZoomed ? 'Zoom: 160%' : 'Zoom: Fit';
+    });
+
+    const closeLightbox = () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    };
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(currentLightboxIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(currentLightboxIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentLightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentLightboxIndex + 1);
+    });
+
+    // Brief form
+    document.getElementById('briefForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const notice = document.getElementById('briefNotice');
+      notice.textContent = `Brief prepared for ${name}. Send it to neshanh00@gmail.com or +94 78 936 1076.`;
+      notice.classList.remove('hidden');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderGallery();
+  </script>
+</body>
+</html>
